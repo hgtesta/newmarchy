@@ -1,15 +1,71 @@
 // Hand-written knowledge about particular release items: a "Try it" command
-// that opens the feature, an optional signal it needs before it is offered,
-// and a signal from bin/newmarchy-detect that shows the feature has been used. Release notes are prose, so none of this can be
-// derived from them; it is keyed by release and by the item's title as
-// parsed, and tests/features.test.mjs fails if a title stops matching
-// both the omarchy.org post and the rc3 notes.
+// that opens the feature, an optional availability signal, and a signal from
+// bin/newmarchy-detect that shows the feature has been used. The maps use the
+// titles as parsed from each release's notes.
 //
 // Every command is a fixed argv run without a shell. Nothing from the network
 // ever reaches one. tryLabel is a key in i18n/, and an argument written as
 // { t: "key" } is replaced by that translated string when the command runs.
 
 var FEATURES = {
+  "4.6.0": {
+    "Local models for your agents": {
+      try: ["omarchy-shell", "shell", "toggle", "omarchy.agents"],
+      tryLabel: "try.agents"
+    },
+    "A dock on every workspace": {
+      try: ["omarchy-shell", "omarchy.dock", "apps"],
+      tryLabel: "try.appsGrid"
+    },
+    "Icon sets in your theme’s colors": {
+      try: ["omarchy-menu", "summon", "appearance.icons"],
+      tryLabel: "try.icons"
+    },
+    "Folio for files": {
+      try: ["uwsm-app", "--", "folio.desktop"],
+      tryLabel: "try.folio",
+      needs: "has-folio",
+      signal: "folio"
+    },
+    "Omaview for pictures, video, and music": {
+      try: ["uwsm-app", "--", "omaview.desktop"],
+      tryLabel: "try.omaview",
+      needs: "has-omaview",
+      signal: "omaview"
+    },
+    "Plain for config files": {
+      try: ["uwsm-app", "--", "plain"],
+      tryLabel: "try.plain",
+      needs: "has-plain"
+    },
+    "Fantasi makes your images, videos, and music ideas come to life": {
+      try: ["uwsm-app", "--", "fantasi.desktop"],
+      tryLabel: "try.fantasi",
+      needs: "has-fantasi",
+      signal: "fantasi"
+    },
+    "Flowtunes makes music": {
+      try: ["uwsm-app", "--", "flowtunes.desktop"],
+      tryLabel: "try.flowtunes",
+      needs: "has-flowtunes"
+    },
+    "Game Vibes": {
+      try: ["omarchy", "games", "vibes", "launch"],
+      tryLabel: "try.gameVibes"
+    },
+    "Displays.": {
+      try: ["omarchy-shell", "shell", "toggle", "omarchy.monitor"],
+      tryLabel: "try.displays"
+    },
+    "Power.": {
+      try: ["omarchy-shell", "shell", "toggle", "omarchy.power"],
+      tryLabel: "try.power"
+    },
+    "Changed defaults and hotkeys": {
+      try: ["omarchy-menu-keybindings"],
+      tryLabel: "try.keybindings"
+    }
+  },
   "4.5.0": {
     // Headings of the 4.5 post on omarchy.org, which the checklist follows.
     "Floating workspaces with a dock": {
@@ -150,7 +206,7 @@ var FEATURES = {
 
 // Signal names bin/newmarchy-detect may print. Anything else in its output
 // is ignored.
-var APPS = ["hype", "signed", "disktree", "monologue", "gliff"]
+var APPS = ["hype", "signed", "disktree", "monologue", "gliff", "folio", "omaview", "fantasi", "flowtunes", "plain"]
 var SIGNALS = ["language", "floating", "quake", "elsewhen", "video-background", "new-apps", "new-themes"]
   .concat(APPS, APPS.map(function (app) { return "has-" + app }))
 

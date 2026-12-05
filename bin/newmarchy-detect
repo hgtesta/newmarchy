@@ -49,6 +49,18 @@ for app in hype signed disktree monologue gliff; do
 done
 [[ -n $ran ]] && echo new-apps
 
+# Omarchy 4.6 apps. Installation controls the Try buttons. Only apps with
+# verified per-user usage files are auto-ticked.
+for app in folio omaview fantasi flowtunes; do
+  if [[ -e /usr/share/applications/$app.desktop || -e $share/applications/$app.desktop ]]; then
+    echo "has-$app"
+  fi
+done
+command -v plain >/dev/null && echo has-plain
+[[ -f $config/folio/folio.conf ]] && echo folio
+[[ -f $state/omaview/positions.json ]] && echo omaview
+[[ -f $config/fantasi/fantasi.conf ]] && echo fantasi
+
 # One of the two new themes is in use.
 theme=$(cat "$state/omarchy/current/theme.name" 2>/dev/null)
 case ${theme,,} in

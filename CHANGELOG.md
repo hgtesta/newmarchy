@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.0 — 2026-12-05
+
+- Load the Omarchy 4.6 announcement by following the release link's actual
+  destination. Its link label still names the 4.5 announcement.
+- Give the 4.6 apps their own checklist entries. Add Try buttons for the
+  apps, agents, dock, icons, and system panels. Auto-tick Folio, Omaview,
+  and Fantasi when their local usage files exist.
+- Include changed defaults and hotkeys in the 4.6 checklist and keep the
+  full list of fixes in its collapsed section.
+- Use the shell's theme colors for the checklist and its progress indicator.
+
 ## 1.6.2 — 2026-11-13
 
 - An item's full text keeps the structure of the notes instead of running

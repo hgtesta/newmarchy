@@ -280,6 +280,25 @@ test("a stable release's omarchy.org link is found, and only that shape of link"
   assert.equal(N.newsUrlFor({ ...stable, body: "Notes: https://omarchy.org/news/2026/11/omarchy-4-5" }), "https://omarchy.org/news/2026/11/omarchy-4-5/")
 })
 
+test("4.6 follows the official destination and shows subtopics and hotkeys", () => {
+  const body = "[Release notes: https://omarchy.org/news/2026/11/omarchy-4-5/](https://omarchy.org/news/2026/12/omarchy-4-6/)"
+  const releases = N.parseReleases(JSON.stringify([{ tag_name: "v4.6.0", body }]))
+  const tag = N.defaultTag(releases, "4.6.0-1")
+  const url = N.newsUrlFor(N.findRelease(releases, tag))
+  assert.equal(url, "https://omarchy.org/news/2026/12/omarchy-4-6/")
+  assert.equal(N.newsUrlFor({ body: "[Notes](https://omarchy.org.evil.invalid/news/2026/12/omarchy-4-6/)" }), "")
+  const html = readFileSync(new URL("./fixtures/omarchy-4-6.html", import.meta.url), "utf8")
+  const notes = N.withNews(N.notesFor(releases, tag), N.parseNewsPage(html), url)
+  assert.equal(notes.tag, "v4.6.0")
+  const items = plain(N.checklist(notes))
+  const byTitle = Object.fromEntries(items.map((item) => [item.title, item]))
+  assert.match(byTitle["Fortnite, Secure Boot, and no more BIOS"].detail, /Snapshots at boot/)
+  assert.ok(!byTitle["New Omarchy apps"])
+  assert.deepEqual(byTitle["Folio for files"].blocks.map((block) => block.plain), ["Browse a folder.", "Preview a file."])
+  assert.match(byTitle["Changed defaults and hotkeys"].detail, /Super \+ Ctrl \+ X/)
+  assert.deepEqual(plain(N.moreSections(notes).map((section) => section.title)), ["Fixes"])
+})
+
 test("the omarchy.org post follows the page: its topics, then its lists", () => {
   const sections = plain(N.parseNewsPage(page))
   assert.deepEqual(sections.map((s) => [s.title, s.key, s.items.length]), [
