@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.3 — 2026-12-06
+
+- Offer the fingerprint setup only where Omarchy finds a reader, and start
+  it through Omarchy's own setup command. Opening the panel begins the
+  setup, so it should not be one click away on a machine without a reader.
 ## 1.7.2 — 2026-12-06
 
 - Auto-tick more of 4.6, as 4.5 does: Plain and Flowtunes (so every new app

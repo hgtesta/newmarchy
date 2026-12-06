@@ -89,6 +89,8 @@ fi
 
 # A fingerprint is set up: the setup adds pam_fprintd to sudo's PAM stack.
 grep -qs 'pam_fprintd\.so' /etc/pam.d/sudo && echo fingerprint
+# A reader is present, by Omarchy's own check, so the setup can be offered.
+omarchy-hw-fingerprint 2>/dev/null && echo has-fingerprint
 
 # The current theme has a live background loop.
 theme_name=$(cat "$state/omarchy/current/theme.name" 2>/dev/null)

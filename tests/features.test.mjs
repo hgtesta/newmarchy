@@ -70,6 +70,10 @@ test("4.6 ticks each item from its own signal, as 4.5 does", () => {
   assert.deepEqual(ticked("chrome"), ["Google Chrome is the new default browser"])
   assert.deepEqual(ticked("fingerprint"), ["Fingerprint setup in one panel"])
   assert.deepEqual(ticked("moving-theme"), ["Themes that move"])
+  // The fingerprint setup is offered only where a reader is found.
+  const fingerprint = N.featureFor(news46.tag, "Fingerprint setup in one panel")
+  assert.equal(N.canTry(fingerprint, []), false)
+  assert.equal(N.canTry(fingerprint, ["has-fingerprint"]), true)
   // Every app row in 4.6 can tick itself, as every app row in 4.5 can.
   for (const title of ["Folio for files", "Omaview for pictures, video, and music", "Plain for config files",
     "Fantasi makes your images, videos, and music ideas come to life", "Flowtunes makes music"])

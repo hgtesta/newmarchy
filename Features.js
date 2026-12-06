@@ -58,8 +58,11 @@ var FEATURES = {
       tryLabel: "try.gameVibes"
     },
     "Fingerprint setup in one panel": {
-      try: ["omarchy-shell", "shell", "toggle", "omarchy.fingerprint"],
+      // Opening the panel starts the setup (one authorization prompt), so
+      // it is offered only where Omarchy itself finds a reader.
+      try: ["omarchy-setup-security-fingerprint"],
       tryLabel: "try.fingerprint",
+      needs: "has-fingerprint",
       signal: "fingerprint"
     },
     "Google Chrome is the new default browser": {
@@ -227,7 +230,7 @@ var FEATURES = {
 // is ignored.
 var APPS = ["hype", "signed", "disktree", "monologue", "gliff", "folio", "omaview", "fantasi", "flowtunes", "plain"]
 var SIGNALS = ["language", "floating", "quake", "elsewhen", "video-background", "new-apps", "new-themes",
-  "local-model", "icon-set", "chrome", "fingerprint", "moving-theme"]
+  "local-model", "icon-set", "chrome", "fingerprint", "has-fingerprint", "moving-theme"]
   .concat(APPS, APPS.map(function (app) { return "has-" + app }))
 
 function releaseKey(tag) {
