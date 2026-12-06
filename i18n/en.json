@@ -50,5 +50,8 @@
   "try.flowtunes": "Open Flowtunes",
   "try.gameVibes": "Open Game Vibes",
   "try.displays": "Open Displays",
-  "try.power": "Open Power"
+  "try.power": "Open Power",
+  "try.fingerprint": "Set up a fingerprint",
+  "try.browser": "Open the browser",
+  "try.theme": "Pick a theme"
 }

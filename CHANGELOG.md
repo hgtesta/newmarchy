@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.2 — 2026-12-06
+
+- Auto-tick more of 4.6, as 4.5 does: Plain and Flowtunes (so every new app
+  can tick itself), a local text model, a picked icon set, Chrome as the
+  default browser, a fingerprint set up, and a theme with a live background.
+- Add Try buttons for the fingerprint panel, the browser, and the theme
+  picker.
 ## 1.7.1 — 2026-12-06
 
 - Keep the text that follows the last named item in a topic. It becomes a

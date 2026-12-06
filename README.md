@@ -94,9 +94,16 @@ shell starts, when the panel opens, and once an hour. For 4.6.0 it ticks:
 
 | Item | Signal |
 | --- | --- |
+| Local models for your agents | `omarchy models status` lists a text model that is set up |
+| Icon sets in your theme’s colors | an icon set has been picked (`icons.name` exists) |
 | Folio for files | Folio has a settings file |
 | Omaview for pictures, video, and music | Omaview has saved playback positions |
+| Plain for config files | Plain has a settings file, or it is the default editor |
 | Fantasi makes your images, videos, and music ideas come to life | Fantasi has a settings file |
+| Flowtunes makes music | Flowtunes has a settings file |
+| Fingerprint setup in one panel | `pam_fprintd` is in sudo's PAM stack |
+| Google Chrome is the new default browser | `omarchy-default-browser` says `chrome` |
+| Themes that move | the current theme has a live background loop |
 
 For 4.5.0:
 

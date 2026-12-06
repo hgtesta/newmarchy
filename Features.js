@@ -11,7 +11,8 @@ var FEATURES = {
   "4.6.0": {
     "Local models for your agents": {
       try: ["omarchy-shell", "shell", "toggle", "omarchy.agents"],
-      tryLabel: "try.agents"
+      tryLabel: "try.agents",
+      signal: "local-model"
     },
     "A dock on every workspace": {
       try: ["omarchy-shell", "omarchy.dock", "apps"],
@@ -19,7 +20,8 @@ var FEATURES = {
     },
     "Icon sets in your theme’s colors": {
       try: ["omarchy-menu", "summon", "appearance.icons"],
-      tryLabel: "try.icons"
+      tryLabel: "try.icons",
+      signal: "icon-set"
     },
     "Folio for files": {
       try: ["uwsm-app", "--", "folio.desktop"],
@@ -36,7 +38,8 @@ var FEATURES = {
     "Plain for config files": {
       try: ["uwsm-app", "--", "plain"],
       tryLabel: "try.plain",
-      needs: "has-plain"
+      needs: "has-plain",
+      signal: "plain"
     },
     "Fantasi makes your images, videos, and music ideas come to life": {
       try: ["uwsm-app", "--", "fantasi.desktop"],
@@ -47,11 +50,27 @@ var FEATURES = {
     "Flowtunes makes music": {
       try: ["uwsm-app", "--", "flowtunes.desktop"],
       tryLabel: "try.flowtunes",
-      needs: "has-flowtunes"
+      needs: "has-flowtunes",
+      signal: "flowtunes"
     },
     "Game Vibes": {
       try: ["omarchy", "games", "vibes", "launch"],
       tryLabel: "try.gameVibes"
+    },
+    "Fingerprint setup in one panel": {
+      try: ["omarchy-shell", "shell", "toggle", "omarchy.fingerprint"],
+      tryLabel: "try.fingerprint",
+      signal: "fingerprint"
+    },
+    "Google Chrome is the new default browser": {
+      try: ["omarchy-launch-browser"],
+      tryLabel: "try.browser",
+      signal: "chrome"
+    },
+    "Themes that move": {
+      try: ["omarchy-menu", "summon", "appearance.theme"],
+      tryLabel: "try.theme",
+      signal: "moving-theme"
     },
     "Displays": {
       try: ["omarchy-shell", "shell", "toggle", "omarchy.monitor"],
@@ -207,7 +226,8 @@ var FEATURES = {
 // Signal names bin/newmarchy-detect may print. Anything else in its output
 // is ignored.
 var APPS = ["hype", "signed", "disktree", "monologue", "gliff", "folio", "omaview", "fantasi", "flowtunes", "plain"]
-var SIGNALS = ["language", "floating", "quake", "elsewhen", "video-background", "new-apps", "new-themes"]
+var SIGNALS = ["language", "floating", "quake", "elsewhen", "video-background", "new-apps", "new-themes",
+  "local-model", "icon-set", "chrome", "fingerprint", "moving-theme"]
   .concat(APPS, APPS.map(function (app) { return "has-" + app }))
 
 function releaseKey(tag) {

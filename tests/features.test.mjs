@@ -60,6 +60,22 @@ test("4.6 maps Try buttons and usage signals to the official checklist", () => {
   ])
 })
 
+test("4.6 ticks each item from its own signal, as 4.5 does", () => {
+  const checklist = N.checklist(news46)
+  const ticked = (signals) => plain(checklist.filter((item) => N.detectedIds(news46, N.parseSignals(signals)).includes(item.id)).map((item) => item.title))
+  assert.deepEqual(ticked("plain"), ["Plain for config files"])
+  assert.deepEqual(ticked("flowtunes"), ["Flowtunes makes music"])
+  assert.deepEqual(ticked("local-model"), ["Local models for your agents"])
+  assert.deepEqual(ticked("icon-set"), ["Icon sets in your theme’s colors"])
+  assert.deepEqual(ticked("chrome"), ["Google Chrome is the new default browser"])
+  assert.deepEqual(ticked("fingerprint"), ["Fingerprint setup in one panel"])
+  assert.deepEqual(ticked("moving-theme"), ["Themes that move"])
+  // Every app row in 4.6 can tick itself, as every app row in 4.5 can.
+  for (const title of ["Folio for files", "Omaview for pictures, video, and music", "Plain for config files",
+    "Fantasi makes your images, videos, and music ideas come to life", "Flowtunes makes music"])
+    assert.ok(N.featureFor(news46.tag, title).signal, `${title} has no signal`)
+})
+
 const strings = JSON.parse(readFileSync(new URL("../i18n/en.json", import.meta.url), "utf8"))
 
 test("every feature command is a fixed argv of plain or translated strings", () => {
