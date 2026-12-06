@@ -119,7 +119,7 @@ For 4.5.0:
 
 The ▶ on an app's line shows only when that app is installed. Each item is
 ticked by detection at most once. If you untick it, it stays
-unticked. Items ticked this way say so under their title.
+unticked.
 
 The try commands and signals are written by hand per release in
 `Features.js`, keyed by item title; `tests/features.test.mjs` checks every

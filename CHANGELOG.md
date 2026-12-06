@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.5 — 2026-12-06
+
+- Drop the "Ticked because you've used it" line. An item detection ticks
+  now shows its description like any other.
+
 ## 1.7.4 — 2026-12-06
 
 - Drop the comma left behind when the notes credit a line after one

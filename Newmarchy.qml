@@ -116,7 +116,6 @@ Panel {
       var feature = F.featureFor(root.notes.tag, list[i].title);
       list[i].tryLabel = F.canTry(feature, root.detectedSignals) ? feature.tryLabel : "";
       list[i].seen = N.isSeen(root.seen, root.notes.tag, list[i].id);
-      list[i].used = list[i].seen && N.wasAutoTicked(root.seen, root.notes.tag, list[i].id);
       list[i].expanded = !!root.expanded[list[i].id];
     }
     var groups = [];
@@ -894,11 +893,11 @@ Panel {
           elide: Text.ElideRight
         }
 
-        // Collapsed: the first line of the detail, or why it was ticked.
+        // Collapsed: the first line of the detail.
         Text {
           Layout.fillWidth: true
           visible: !itemRow.item.expanded && text !== ""
-          text: itemRow.item.used ? strings.t("item.used") : String(itemRow.item.detail || "").split("\n")[0].replace(/^\s*•\s*/, "")
+          text: String(itemRow.item.detail || "").split("\n")[0].replace(/^\s*•\s*/, "")
           textFormat: Text.PlainText
           color: root.dim
           font.family: root.fontFamily
