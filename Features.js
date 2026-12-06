@@ -53,11 +53,11 @@ var FEATURES = {
       try: ["omarchy", "games", "vibes", "launch"],
       tryLabel: "try.gameVibes"
     },
-    "Displays.": {
+    "Displays": {
       try: ["omarchy-shell", "shell", "toggle", "omarchy.monitor"],
       tryLabel: "try.displays"
     },
-    "Power.": {
+    "Power": {
       try: ["omarchy-shell", "shell", "toggle", "omarchy.power"],
       tryLabel: "try.power"
     },

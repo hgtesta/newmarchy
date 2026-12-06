@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.1 — 2026-12-06
+
+- Keep the text that follows the last named item in a topic. It becomes a
+  row under the topic's title: "New panels" in 4.6 (per-monitor display
+  settings, the camera panel and more) and "Five new default apps" in 4.5
+  (the apps no longer installed). It used to be dropped.
+- Name the 4.6 panels "Displays" and "Power", without the trailing period.
+- Test 4.6 against a copy of the real omarchy.org post.
 ## 1.7.0 — 2026-12-05
 
 - Load the Omarchy 4.6 announcement by following the release link's actual

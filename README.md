@@ -8,9 +8,11 @@ after an update you can tell what's new and know you've actually seen it.
 - **Bar icon** for the release you're running: a circle that fills as you
   check items off, from empty to a full disc once you've seen everything.
   Hover it for the count.
-- **Click** to open the checklist. It follows the release announcement in
-  page order, with a row for each new app. Long lists such as More features
-  and Fixes sit collapsed underneath. [Omarchy 4.6 release notes](https://omarchy.org/news/2026/12/omarchy-4-6/)
+- **Click** to open the checklist. It follows the release notes: for 4.6
+  that's the topics of the [omarchy.org post](https://omarchy.org/news/2026/12/omarchy-4-6/),
+  in page order, with each new app and panel on a line of its own. The long
+  lists under them (More hardware, More features, Fixes) sit collapsed
+  underneath, readable but not counted.
 - **Click an item** to read its full text, and **tick its box** once you've
   seen it. The text keeps the notes' shape: paragraphs apart, bullets on a
   hanging indent, the line that introduces a list as a small label over it,
@@ -67,9 +69,14 @@ tag in it is the color newmarchy puts around code.
 A stable release such as v4.5.0 is a short summary on GitHub with a link to
 its post on omarchy.org. When the release links to
 `https://omarchy.org/news/<year>/<month>/<slug>/`, newmarchy reads that page
-once and builds the checklist from its topics. Subheadings and runs of
-named paragraphs give each app its own item. Changes to defaults and
-hotkeys stay in the checklist, and other list-only sections collapse below it.
+once and builds the checklist from it: each `<h2>` topic written as prose is
+an item, and a topic that is only a list is a collapsed section, except
+"Changed defaults and hotkeys", which is counted. A topic with `<h3>`
+subheadings, as "New Omarchy apps" has in 4.6, becomes one item per
+subheading. A topic whose paragraphs each open on a bold name, as "New
+panels" does (**Displays.** …, **Power.** …), becomes one item per name in
+the same place; whatever follows the last name keeps the topic's title as an
+item of its own, so nothing on the page is dropped.
 
 Without such a link, or if the page can't be read, it falls back to GitHub.
 When a final release has less to check off than its last release candidate,
@@ -83,9 +90,15 @@ restart.
 ## What it can tell you've tried
 
 `bin/newmarchy-detect` checks local state, read-only and offline, when the
-shell starts, when the panel opens, and once an hour. Omarchy 4.6.0 uses
-Folio's settings, Omaview's playback positions, and Fantasi's settings as
-signals. Omarchy 4.5.0 uses the following signals.
+shell starts, when the panel opens, and once an hour. For 4.6.0 it ticks:
+
+| Item | Signal |
+| --- | --- |
+| Folio for files | Folio has a settings file |
+| Omaview for pictures, video, and music | Omaview has saved playback positions |
+| Fantasi makes your images, videos, and music ideas come to life | Fantasi has a settings file |
+
+For 4.5.0:
 
 | Item | Signal |
 | --- | --- |
@@ -102,8 +115,9 @@ ticked by detection at most once. If you untick it, it stays
 unticked. Items ticked this way say so under their title.
 
 The try commands and signals are written by hand per release in
-`Features.js`, keyed by item title. `tests/features.test.mjs` checks the
-mappings against release-note fixtures.
+`Features.js`, keyed by item title; `tests/features.test.mjs` checks every
+one against copies of the omarchy.org posts (and the 4.5 rc3 notes) in
+`tests/fixtures/`.
 
 ## State
 
