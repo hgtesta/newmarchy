@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.6 — 2026-12-07
+
+- Down (or j) on the last item scrolls to the end of the panel, so the
+  collapsed sections under the checklist can be reached from the keyboard.
+
 ## 1.7.5 — 2026-12-06
 
 - Drop the "Ticked because you've used it" line. An item detection ticks

@@ -41,7 +41,7 @@ to fetch the notes, `jq` to detect what you've tried, and `hyprctl`,
 
 | Key | Action |
 | --- | --- |
-| ↑ ↓ / j k | Move (the first press shows the cursor) |
+| ↑ ↓ / j k | Move (the first press shows the cursor; ↓ on the last item scrolls to the end) |
 | Space | Check or uncheck |
 | Enter | Read the item's full text |
 | t | Try it |

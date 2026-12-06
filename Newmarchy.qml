@@ -200,6 +200,12 @@ Panel {
       root.cursorActive = true;
       return;
     }
+    // Down on the last item scrolls on to the end, so the collapsed
+    // sections below the checklist can be read without a mouse.
+    if (delta > 0 && root.cursor === root.items.length - 1) {
+      panelFlick.contentY = Math.max(0, panelFlick.contentHeight - panelFlick.height);
+      return;
+    }
     root.cursor = Math.max(0, Math.min(root.items.length - 1, root.cursor + delta));
     root.scrollCursorIntoView();
   }
