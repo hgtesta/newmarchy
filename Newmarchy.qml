@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
+import Quickshell.Networking
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
@@ -326,6 +327,7 @@ Panel {
       return;
     }
     root.fetchedAt = Date.now();
+    root.retryDelayMs = 60 * 1000;
     // A re-fetch can bring new notes for the same tag.
     root.rebuildNotes();
   }
@@ -416,7 +418,50 @@ Panel {
     interval: 60 * 60 * 1000
     running: true
     repeat: true
-    onTriggered: root.refreshLocal()
+    onTriggered: {
+      root.refreshLocal();
+      root.fetchReleases(false);
+    }
+  }
+
+  // The fetch at login often runs before the network is up. Without a retry
+  // the bar showed an empty circle until the panel was opened. The delay
+  // doubles up to 30 minutes, so a rate limit isn't spent on retries.
+  property int retryDelayMs: 60 * 1000
+
+  function scheduleRetry() {
+    if (retryTimer.running)
+      return;
+    retryTimer.interval = root.retryDelayMs;
+    retryTimer.start();
+    root.retryDelayMs = Math.min(root.retryDelayMs * 2, 30 * 60 * 1000);
+  }
+
+  // Fetch again whatever failed: the release notes, or the omarchy.org post.
+  function retryFailed() {
+    if (root.fetchedAt === 0 || root.errorText !== "")
+      root.fetchReleases(true);
+    else if (root.newsUrl !== "" && root.newsFetchedUrl === "")
+      root.rebuildNotes();
+  }
+
+  Timer {
+    id: retryTimer
+
+    onTriggered: root.retryFailed()
+  }
+
+  // Fetch the moment NetworkManager reports full internet connectivity, as
+  // the stock update widget does, so a login or wake before Wi-Fi is up
+  // doesn't wait out the retry. The timed retry stays for a GitHub that
+  // fails while the network is up.
+  readonly property bool online: Networking.connectivity === NetworkConnectivity.Full
+  onOnlineChanged: {
+    if (!root.online)
+      return;
+    retryTimer.stop();
+    root.retryFailed();
+    root.fetchReleases(false);
   }
 
   Process {
@@ -466,6 +511,7 @@ Panel {
       if (exitCode !== 0) {
         root.fetching = false;
         root.errorText = root.networkError(exitCode);
+        root.scheduleRetry();
       }
     }
   }
@@ -480,6 +526,13 @@ Panel {
     }
     stderr: StdioCollector {
       waitForEnd: true
+    }
+    // Forget the URL, so the retry reads it again.
+    onExited: function (exitCode) {
+      if (exitCode !== 0) {
+        root.newsFetchedUrl = "";
+        root.scheduleRetry();
+      }
     }
   }
 

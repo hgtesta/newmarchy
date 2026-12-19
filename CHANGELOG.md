@@ -1,7 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.8.1 — 2026-12-19
 
+- Retry the release notes and the omarchy.org post when a fetch fails,
+  after 1 minute and then doubling up to 30 minutes. The fetch at login
+  often runs before the network is up, and the bar showed an empty circle
+  until the panel was opened. The hourly check now fetches too, and so
+  does the moment NetworkManager reports the internet is reachable.
 - Hide the bar widget once every item of the release is seen. It comes
   back with the next release's notes, and stays while its panel is open.
 
