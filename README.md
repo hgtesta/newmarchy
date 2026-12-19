@@ -6,8 +6,8 @@ after an update you can tell what's new and know you've actually seen it.
 ![The newmarchy panel](preview.png)
 
 - **Bar icon** for the release you're running: a circle that fills as you
-  check items off, from empty to a full disc once you've seen everything.
-  Hover it for the count.
+  check items off. Once you've seen everything it leaves the bar, and comes
+  back with the next release. Hover it for the count.
 - **Click** to open the checklist. It follows the release notes: for 4.6
   that's the topics of the [omarchy.org post](https://omarchy.org/news/2026/12/omarchy-4-6/),
   in page order, with each new app and panel on a line of its own. The long
@@ -38,6 +38,10 @@ to fetch the notes, `jq` to detect what you've tried, and `hyprctl`,
 `uwsm-app` and the `omarchy-*` commands for the Try buttons.
 
 ## Keys
+
+Click **Read all** in the header to mark every item in the current release as seen.
+It's disabled once everything is checked; **a** does the same, and clears every
+check once everything is seen.
 
 | Key | Action |
 | --- | --- |
@@ -79,6 +83,9 @@ the same place; whatever follows the last name keeps the topic's title as an
 item of its own, so nothing on the page is dropped.
 
 Without such a link, or if the page can't be read, it falls back to GitHub.
+There the checklist is the Breaking changes and Highlights when the release
+has them. A patch release such as v4.6.1 has neither, only Improvements and
+Fixes: the Improvements are counted, and the Fixes sit collapsed underneath.
 When a final release has less to check off than its last release candidate,
 the candidate's notes are used. The notes button's tooltip says where the
 list came from.
@@ -104,6 +111,10 @@ shell starts, when the panel opens, and once an hour. For 4.6.0 it ticks:
 | Fingerprint setup in one panel | `pam_fprintd` is in sudo's PAM stack |
 | Google Chrome is the new default browser | `omarchy-default-browser` says `chrome` |
 | Themes that move | the current theme has a live background loop |
+
+For 4.6.1 there is nothing to detect, but three Improvements have a Try
+button: the hidden game cursor (Game Vibes), the new theme previews (the
+theme picker) and the updated manual.
 
 For 4.5.0:
 

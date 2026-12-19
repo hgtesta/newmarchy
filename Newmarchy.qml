@@ -1,8 +1,10 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
+import Quickshell.Networking
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
@@ -16,6 +18,10 @@ Panel {
   ipcTarget: "yamz8.newmarchy"
   manageIpc: false
 
+  // Off the bar once every item is seen; it returns with the next release's
+  // notes. Kept while the panel is open, so ticking the last item doesn't
+  // pull the panel's anchor out from under it.
+  visible: root.opened || !(root.counts.total > 0 && root.unseen === 0)
   implicitWidth: barButton.implicitWidth
   implicitHeight: barButton.implicitHeight
 
@@ -325,6 +331,7 @@ Panel {
       return;
     }
     root.fetchedAt = Date.now();
+    root.retryDelayMs = 60 * 1000;
     // A re-fetch can bring new notes for the same tag.
     root.rebuildNotes();
   }
@@ -415,7 +422,50 @@ Panel {
     interval: 60 * 60 * 1000
     running: true
     repeat: true
-    onTriggered: root.refreshLocal()
+    onTriggered: {
+      root.refreshLocal();
+      root.fetchReleases(false);
+    }
+  }
+
+  // The fetch at login often runs before the network is up. Without a retry
+  // the bar showed an empty circle until the panel was opened. The delay
+  // doubles up to 30 minutes, so a rate limit isn't spent on retries.
+  property int retryDelayMs: 60 * 1000
+
+  function scheduleRetry() {
+    if (retryTimer.running)
+      return;
+    retryTimer.interval = root.retryDelayMs;
+    retryTimer.start();
+    root.retryDelayMs = Math.min(root.retryDelayMs * 2, 30 * 60 * 1000);
+  }
+
+  // Fetch again whatever failed: the release notes, or the omarchy.org post.
+  function retryFailed() {
+    if (root.fetchedAt === 0 || root.errorText !== "")
+      root.fetchReleases(true);
+    else if (root.newsUrl !== "" && root.newsFetchedUrl === "")
+      root.rebuildNotes();
+  }
+
+  Timer {
+    id: retryTimer
+
+    onTriggered: root.retryFailed()
+  }
+
+  // Fetch the moment NetworkManager reports full internet connectivity, as
+  // the stock update widget does, so a login or wake before Wi-Fi is up
+  // doesn't wait out the retry. The timed retry stays for a GitHub that
+  // fails while the network is up.
+  readonly property bool online: Networking.connectivity === NetworkConnectivity.Full
+  onOnlineChanged: {
+    if (!root.online)
+      return;
+    retryTimer.stop();
+    root.retryFailed();
+    root.fetchReleases(false);
   }
 
   Process {
@@ -465,6 +515,7 @@ Panel {
       if (exitCode !== 0) {
         root.fetching = false;
         root.errorText = root.networkError(exitCode);
+        root.scheduleRetry();
       }
     }
   }
@@ -479,6 +530,13 @@ Panel {
     }
     stderr: StdioCollector {
       waitForEnd: true
+    }
+    // Forget the URL, so the retry reads it again.
+    onExited: function (exitCode) {
+      if (exitCode !== 0) {
+        root.newsFetchedUrl = "";
+        root.scheduleRetry();
+      }
     }
   }
 
@@ -623,42 +681,78 @@ Panel {
 
             // PanelHero resolves `root` to itself inside this component, so
             // the panel's state is reached through `popout.owner`.
-            // One accent-tinted square, like the Agents panel's hero buttons.
-            // Mark all / clear stays on the `a` key.
             trailingControl: Component {
-              Rectangle {
-                id: notesButton
+              Row {
+                id: heroControls
 
                 readonly property var owner: popout.owner
-                readonly property color accent: Commons.Color.accent
 
-                implicitWidth: Style.space(34)
-                implicitHeight: implicitWidth
-                radius: Style.cornerRadius
-                color: Qt.rgba(accent.r, accent.g, accent.b, notesMouse.containsMouse ? 0.3 : 0.12)
-                border.width: notesMouse.containsMouse ? Math.max(1, Style.hoverBorderWidth) : 0
-                border.color: accent
+                spacing: Style.space(8)
 
-                Text {
-                  anchors.centerIn: parent
-                  text: notesButton.owner.notesIcon
-                  textFormat: Text.PlainText
-                  color: notesButton.accent
-                  font.family: notesButton.owner.fontFamily
-                  font.pixelSize: Style.font.heading
+                Controls.Button {
+                  id: readAll
+
+                  enabled: heroControls.owner.seenReady && heroControls.owner.unseen > 0
+                  text: strings.t("action.readAll")
+                  implicitHeight: Style.space(34)
+                  horizontalPadding: Style.space(10)
+                  opacity: enabled ? 1 : 0.5
+                  onClicked: {
+                    if (heroControls.owner.unseen > 0)
+                      heroControls.owner.toggleAll();
+                  }
+
+                  contentItem: Text {
+                    text: readAll.text
+                    color: heroControls.owner.accent
+                    font.family: heroControls.owner.fontFamily
+                    font.pixelSize: Style.font.bodySmall
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                  }
+
+                  background: Rectangle {
+                    radius: Style.cornerRadius
+                    color: Qt.rgba(heroControls.owner.accent.r, heroControls.owner.accent.g, heroControls.owner.accent.b, readAll.hovered ? 0.3 : 0.12)
+                    border.width: readAll.hovered ? Math.max(1, Style.hoverBorderWidth) : 0
+                    border.color: heroControls.owner.accent
+                  }
                 }
 
-                MouseArea {
-                  id: notesMouse
-                  anchors.fill: parent
-                  hoverEnabled: true
-                  cursorShape: Qt.PointingHandCursor
-                  onClicked: notesButton.owner.openNotes()
-                }
+                Rectangle {
+                  id: notesButton
 
-                PanelToolTip {
-                  visible: notesMouse.containsMouse
-                  text: notesButton.owner.notes && notesButton.owner.notes.sourceLabel !== notesButton.owner.notes.tag ? strings.t("hero.notesFrom").arg(notesButton.owner.notes.sourceLabel) : strings.t("hero.notes")
+                  readonly property var owner: popout.owner
+                  readonly property color accent: Commons.Color.accent
+
+                  implicitWidth: Style.space(34)
+                  implicitHeight: implicitWidth
+                  radius: Style.cornerRadius
+                  color: Qt.rgba(accent.r, accent.g, accent.b, notesMouse.containsMouse ? 0.3 : 0.12)
+                  border.width: notesMouse.containsMouse ? Math.max(1, Style.hoverBorderWidth) : 0
+                  border.color: accent
+
+                  Text {
+                    anchors.centerIn: parent
+                    text: notesButton.owner.notesIcon
+                    textFormat: Text.PlainText
+                    color: notesButton.accent
+                    font.family: notesButton.owner.fontFamily
+                    font.pixelSize: Style.font.heading
+                  }
+
+                  MouseArea {
+                    id: notesMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: notesButton.owner.openNotes()
+                  }
+
+                  PanelToolTip {
+                    visible: notesMouse.containsMouse
+                    text: notesButton.owner.notes && notesButton.owner.notes.sourceLabel !== notesButton.owner.notes.tag ? strings.t("hero.notesFrom").arg(notesButton.owner.notes.sourceLabel) : strings.t("hero.notes")
+                  }
                 }
               }
             }

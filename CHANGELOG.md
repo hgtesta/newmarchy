@@ -1,11 +1,32 @@
 # Changelog
 
-## 1.7.7 — 2026-12-07
+## 1.8.1 — 2026-12-19
 
+- Retry the release notes and the omarchy.org post when a fetch fails,
+  after 1 minute and then doubling up to 30 minutes. The fetch at login
+  often runs before the network is up, and the bar showed an empty circle
+  until the panel was opened. The hourly check now fetches too, and so
+  does the moment NetworkManager reports the internet is reachable.
+- Hide the bar widget once every item of the release is seen. It comes
+  back with the next release's notes, and stays while its panel is open.
+- A Read all button in the panel's header marks every item seen, for
+  those who use the mouse. It's disabled once everything is seen.
 - Brighter text where there is something to read: the lists under the
   collapsed sections (More hardware, More features, Fixes) and the full
   text of an expanded item. Both were in the same dim gray as captions and
   ticked titles, which was hard to read on a dark theme.
+
+## 1.8.0 — 2026-12-10
+
+- Support Omarchy 4.6.1. A patch release with Improvements and Fixes counts
+  its Improvements (12 for 4.6.1) and keeps the Fixes collapsed under the
+  checklist, readable but not counted, as 4.6's post does. It used to count
+  all 54 lines.
+- Try buttons for 4.6.1: the hidden game cursor opens Game Vibes, the new
+  theme previews open the theme picker, and the updated manual opens it.
+- Strip credits that list their pull requests with a closing "and"
+  ("in #690, #692, and #712") or sit in parentheses
+  ("(omacom/omarchy-pkgs#5089)"). Seven 4.6.1 lines kept them.
 
 ## 1.7.6 — 2026-12-07
 

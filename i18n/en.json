@@ -7,6 +7,7 @@
   "hero.meta": "%1 of %2 seen",
   "hero.metaLoading": "Fetching release notes",
   "hero.notes": "Release notes",
+  "action.readAll": "Read all",
   "action.refresh": "Refresh",
   "empty.loading": "Fetching release notes…",
   "empty.noNotes": "Nothing to check off in this release",
@@ -52,5 +53,6 @@
   "try.power": "Open Power",
   "try.fingerprint": "Set up a fingerprint",
   "try.browser": "Open the browser",
-  "try.theme": "Pick a theme"
+  "try.theme": "Pick a theme",
+  "try.manual": "Open the manual"
 }
