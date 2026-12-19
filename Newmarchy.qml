@@ -54,8 +54,9 @@ Panel {
   readonly property color accent: Commons.Color.accent
   readonly property color dim: Qt.darker(foreground, 1.55)
   // Body text to read, not skim past: the lists under the collapsed
-  // sections and an expanded item's detail. Brighter than dim.
-  readonly property color soft: Qt.darker(foreground, 1.1)
+  // sections and an expanded item's detail. Brighter than dim, and still a
+  // step below the foreground, so code, keys and paths in it stand out.
+  readonly property color soft: Qt.darker(foreground, 1.25)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   property string installedVersion: ""
