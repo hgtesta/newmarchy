@@ -680,25 +680,29 @@ Panel {
             // the panel's state is reached through `popout.owner`.
             trailingControl: Component {
               Row {
+                id: heroControls
+
+                readonly property var owner: popout.owner
+
                 spacing: Style.space(8)
 
                 Controls.Button {
                   id: readAll
 
-                  enabled: root.seenReady && root.unseen > 0
+                  enabled: heroControls.owner.seenReady && heroControls.owner.unseen > 0
                   text: strings.t("action.readAll")
                   implicitHeight: Style.space(34)
                   horizontalPadding: Style.space(10)
                   opacity: enabled ? 1 : 0.5
                   onClicked: {
-                    if (root.unseen > 0)
-                      root.toggleAll();
+                    if (heroControls.owner.unseen > 0)
+                      heroControls.owner.toggleAll();
                   }
 
                   contentItem: Text {
                     text: readAll.text
-                    color: root.accent
-                    font.family: root.fontFamily
+                    color: heroControls.owner.accent
+                    font.family: heroControls.owner.fontFamily
                     font.pixelSize: Style.font.bodySmall
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
@@ -706,9 +710,9 @@ Panel {
 
                   background: Rectangle {
                     radius: Style.cornerRadius
-                    color: Qt.rgba(root.accent.r, root.accent.g, root.accent.b, readAll.hovered ? 0.3 : 0.12)
+                    color: Qt.rgba(heroControls.owner.accent.r, heroControls.owner.accent.g, heroControls.owner.accent.b, readAll.hovered ? 0.3 : 0.12)
                     border.width: readAll.hovered ? Math.max(1, Style.hoverBorderWidth) : 0
-                    border.color: root.accent
+                    border.color: heroControls.owner.accent
                   }
                 }
 
